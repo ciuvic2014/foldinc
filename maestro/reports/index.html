@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maestro Test Reports - Fold Bitcoin Wallet</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #0a7ea4, #1e90ff);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+        .header p {
+            margin: 10px 0 0 0;
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+        .content {
+            padding: 30px;
+        }
+        .test-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .summary-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border-left: 4px solid #0a7ea4;
+        }
+        .summary-card h3 {
+            margin: 0 0 10px 0;
+            color: #666;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .summary-card .value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #0a7ea4;
+        }
+        .instructions {
+            background: #e3f2fd;
+            border: 1px solid #bbdefb;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .instructions h3 {
+            margin-top: 0;
+            color: #1565c0;
+        }
+        .code {
+            background: #263238;
+            color: #80cbc4;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.9em;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        .test-results {
+            margin-top: 30px;
+        }
+        .test-results h2 {
+            color: #333;
+            border-bottom: 2px solid #0a7ea4;
+            padding-bottom: 10px;
+        }
+        .no-results {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            padding: 40px;
+        }
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #e9ecef;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📱 Maestro Test Reports</h1>
+            <p>Fold Bitcoin Wallet - QA Assessment</p>
+        </div>
+        
+        <div class="content">
+            <div class="test-summary">
+                <div class="summary-card">
+                    <h3>Total Tests</h3>
+                    <div class="value" id="totalTests">0</div>
+                </div>
+                <div class="summary-card">
+                    <h3>Passed</h3>
+                    <div class="value" style="color: #4caf50;" id="passedTests">0</div>
+                </div>
+                <div class="summary-card">
+                    <h3>Failed</h3>
+                    <div class="value" style="color: #f44336;" id="failedTests">0</div>
+                </div>
+                <div class="summary-card">
+                    <h3>Last Run</h3>
+                    <div class="value" style="font-size: 1.2em;" id="lastRun">Never</div>
+                </div>
+            </div>
+
+            <div class="instructions">
+                <h3>🚀 How to Run Tests with Video Recording</h3>
+                <p>Use the automated test runner to execute Maestro tests with video recording and EST timestamped reports:</p>
+                
+                <div class="code">./maestro/scripts/run_test_with_recording.sh &lt;test_file&gt; &lt;device_id&gt;</div>
+                
+                <p><strong>Example:</strong></p>
+                <div class="code">./maestro/scripts/run_test_with_recording.sh maestro/flows/comprehensive_ui_validation_test.yaml B62FE82F-42E1-43C6-85BD-AF531D6F79FE</div>
+                
+                <p><strong>Available Tests:</strong></p>
+                <ul>
+                    <li><code>maestro/flows/example_test.yaml</code> - Basic wallet validation</li>
+                    <li><code>maestro/flows/comprehensive_ui_validation_test.yaml</code> - Full UI validation</li>
+                </ul>
+                
+                <p><strong>Output:</strong></p>
+                <ul>
+                    <li>📹 Video recording in <code>maestro/reports/videos/</code></li>
+                    <li>📊 Detailed report in <code>maestro/reports/</code></li>
+                    <li>📝 Test logs in <code>maestro/reports/logs/</code></li>
+                </ul>
+            </div>
+
+            <div class="test-results">
+                <h2>📊 Test Results</h2>
+                <div class="no-results" id="noResults">
+                    No test results yet. Run your first test using the script above!
+                </div>
+                <div id="resultsContainer" style="display: none;">
+                    <!-- Test results will be populated here -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Generated by Maestro Test Runner | EST Timezone | Fold QA Assessment</p>
+        </div>
+    </div>
+
+    <script>
+        // Auto-refresh every 30 seconds to show new results
+        setInterval(() => {
+            // In a real implementation, this would fetch results from the file system
+            // For now, it's a placeholder for future enhancement
+        }, 30000);
+        
+        // Update timestamp
+        document.getElementById('lastRun').textContent = new Date().toLocaleString('en-US', {
+            timeZone: 'America/New_York',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit'
+        }) + ' EST';
+    </script>
+</body>
+</html>

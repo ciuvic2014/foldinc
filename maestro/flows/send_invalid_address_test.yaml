@@ -1,0 +1,53 @@
+# Test Send Bitcoin with Invalid Address Format
+# Tests address validation on Send tab
+appId: com.fold.foldqatakehomescaffold
+---
+# === STEP 1: Navigate to Send tab ===
+- launchApp
+- tapOn:
+    text: "Send, tab, 3 of 3"
+- assertVisible:
+    text: "Send Bitcoin"
+
+# === STEP 2: Fill valid amount ===
+- tapOn:
+    id: "amount-input-field"
+- inputText: "0.01"
+
+# === STEP 3: Test invalid address - too short (< 26 chars) ===
+- tapOn:
+    id: "address-input-field"
+- inputText: "1A1zP1eP5QGefi"
+- tapOn:
+    id: "send-bitcoin-submit-button"
+- assertVisible:
+    text: "Invalid Bitcoin address format"
+- tapOn:
+    text: "OK"
+
+# === STEP 4: Test invalid address - wrong prefix ===
+- tapOn:
+    id: "address-input-field"
+- eraseText
+- inputText: "xyz1A1zP1eP5QGefi2DMPTfTL5SLmv7D"
+- tapOn:
+    id: "send-bitcoin-submit-button"
+- assertVisible:
+    text: "Invalid Bitcoin address format"
+- tapOn:
+    text: "OK"
+
+# === STEP 5: Test valid address works ===
+- tapOn:
+    id: "address-input-field"
+- eraseText
+- inputText: "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa"
+- tapOn:
+    id: "send-bitcoin-submit-button"
+- assertVisible:
+    text: "Confirm Transaction"
+- tapOn:
+    text: "Cancel"
+
+# === STEP 6: Clean termination ===
+- killApp

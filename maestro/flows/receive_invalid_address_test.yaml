@@ -1,0 +1,44 @@
+# Test Receive Bitcoin Address Generation
+# Tests address generation on Receive tab (no validation needed since it's generated)
+appId: com.fold.foldqatakehomescaffold
+---
+# === STEP 1: Navigate to Receive tab ===
+- launchApp
+- tapOn:
+    text: "Receive, tab, 2 of 3"
+- assertVisible:
+    text: "Receive Bitcoin"
+
+# === STEP 2: Generate address ===
+- tapOn:
+    id: "copy-address-button"
+- assertVisible:
+    text: "Address Generated"
+- tapOn:
+    text: "OK"
+
+# === STEP 3: Verify generated address appears ===
+- assertVisible:
+    text: "bc1qxy2kgdygjrsqtzq2n0yrf2d7rkphfxlvnxh8qf"
+
+# === STEP 4: Test copy functionality ===
+- tapOn:
+    id: "copy-address-button"
+- assertVisible:
+    text: "Address Copied"
+- tapOn:
+    text: "OK"
+
+# === STEP 5: Fill amount and generate payment request ===
+- tapOn:
+    id: "amount-input-field"
+- inputText: "0.01"
+- tapOn:
+    id: "send-bitcoin-submit-button"
+- assertVisible:
+    text: "Confirm Payment Request"
+- tapOn:
+    text: "Cancel"
+
+# === STEP 6: Clean termination ===
+- killApp

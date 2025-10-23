@@ -1,0 +1,54 @@
+Maestro Test Execution Report - EST Timezone
+============================================
+
+Test Name: receive_bitcoin_modal_test
+Status: ✅ PASSED
+Started: 2025-10-23 16:08:21 EST
+Duration: 32 seconds
+Device: iPhone 16 Pro Max - iOS 18.6 (B62FE82F-42E1-43C6-85BD-AF531D6F79FE)
+Video: maestro/reports/videos/receive_bitcoin_modal_test_2025-10-23_160821.mp4
+Log: maestro/reports/logs/receive_bitcoin_modal_test_2025-10-23_160821.log
+
+Test Output:
+Running on iPhone 16 Pro Max - iOS 18.6 - B62FE82F-42E1-43C6-85BD-AF531D6F79FE
+ > Flow receive_bitcoin_modal_test
+Launch app "com.fold.foldqatakehomescaffold"... COMPLETED
+Assert that "Available Balance" is visible... COMPLETED
+Tap on "Receive, tab, 2 of 3"... COMPLETED
+Assert that id: receive-bitcoin-container is visible... COMPLETED
+Assert that "Receive Bitcoin" is visible... COMPLETED
+Tap on id: copy-address-button... COMPLETED
+Assert that "Address Generated" is visible... COMPLETED
+Tap on "OK"... COMPLETED
+Assert that "bc1qxy2kgdygjrsqtzq2n0yrf2d7rkphfxlvnxh8qf" is visible... COMPLETED
+Tap on id: copy-address-button... COMPLETED
+Assert that "Address Copied" is visible... COMPLETED
+Tap on "OK"... COMPLETED
+Tap on id: amount-input-field... COMPLETED
+Input text 0.01... COMPLETED
+Assert that "≈ $300.00 USD" is visible... COMPLETED
+Tap on id: max-amount-button... COMPLETED
+Assert that "1.00000000" is visible... COMPLETED
+Assert that "≈ $30000.00 USD" is visible... COMPLETED
+Tap on id: amount-input-field... COMPLETED
+Erase text... COMPLETED
+Input text 0.025... COMPLETED
+Assert that "≈ $750.00 USD" is visible... COMPLETED
+Assert that "Network Fee:" is visible... COMPLETED
+Assert that "No fees for receiving" is visible... COMPLETED
+Tap on id: send-bitcoin-submit-button... COMPLETED
+Assert that "Confirm Payment Request" is visible... COMPLETED
+Assert that "Generate payment request for 0.025 BTC?" is visible... COMPLETED
+Assert that "Cancel" is visible... COMPLETED
+Assert that "Confirm" is visible... COMPLETED
+Tap on "Cancel"... COMPLETED
+Assert that id: receive-bitcoin-container is visible... COMPLETED
+Assert that "Receive Bitcoin" is visible... COMPLETED
+Tap on id: send-bitcoin-submit-button... COMPLETED
+Assert that "Confirm Payment Request" is visible... COMPLETED
+Tap on "Confirm"... COMPLETED
+Assert that "Success" is visible... COMPLETED
+Assert that "Payment request for 0.025 BTC generated!" is visible... COMPLETED
+Tap on "OK"... COMPLETED
+Kill com.fold.foldqatakehomescaffold... COMPLETED
+

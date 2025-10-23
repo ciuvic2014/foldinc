@@ -1,0 +1,194 @@
+appId: com.fold.foldqatakehomescaffold
+---
+- launchApp
+
+# === STEP 1: Validate Wallet Page UI Elements ===
+- assertVisible:
+    id: "wallet-balance-container"
+- assertVisible:
+    id: "available-balance-label"
+- assertVisible:
+    id: "btc-balance-amount"
+- assertVisible:
+    id: "btc-currency-label"
+- assertVisible:
+    id: "usd-balance-value"
+- assertVisible:
+    id: "wallet-actions-container"
+- assertVisible:
+    id: "wallet-receive-button"
+- assertVisible:
+    id: "wallet-send-button"
+- assertVisible:
+    id: "transaction-list-container"
+- assertVisible:
+    id: "transaction-history-title"
+- assertVisible:
+    id: "transaction-flatlist"
+
+# === STEP 2: Test Send Button Navigation ===
+- tapOn:
+    id: "wallet-send-button"
+
+# === STEP 3: Validate Send Bitcoin Page UI Elements ===
+- assertVisible:
+    id: "send-bitcoin-container"
+- assertVisible:
+    id: "send-bitcoin-header"
+- assertVisible:
+    id: "send-bitcoin-title"
+- assertVisible:
+    id: "available-balance-subtitle"
+- assertVisible:
+    id: "send-bitcoin-form"
+- assertVisible:
+    id: "amount-input-container"
+- assertVisible:
+    id: "amount-label"
+- assertVisible:
+    id: "amount-input-field"
+- assertVisible:
+    id: "max-amount-button"
+- assertVisible:
+    id: "usd-amount-display"
+- assertVisible:
+    id: "address-input-container"
+- assertVisible:
+    id: "address-label"
+- assertVisible:
+    id: "address-input-field"
+- assertVisible:
+    id: "network-fee-container"
+- assertVisible:
+    id: "network-fee-label"
+- assertVisible:
+    id: "network-fee-amount"
+- assertVisible:
+    id: "send-bitcoin-submit-button"
+
+# === STEP 4: Navigate Back to Wallet via Tab ===
+- tapOn:
+    text: "Wallet, tab, 1 of 3"
+
+# === STEP 5: Validate Back on Wallet Page ===
+- assertVisible:
+    id: "wallet-balance-container"
+- assertVisible:
+    id: "available-balance-label"
+- assertVisible:
+    id: "transaction-history-title"
+
+# === STEP 6: Test Receive Button Navigation ===
+- tapOn:
+    id: "wallet-receive-button"
+
+# === STEP 7: Validate Receive Bitcoin Page UI Elements ===
+- assertVisible:
+    id: "receive-bitcoin-container"
+- assertVisible:
+    id: "receive-bitcoin-header"
+- assertVisible:
+    id: "receive-bitcoin-title"
+- assertVisible:
+    id: "available-balance-subtitle"
+- assertVisible:
+    id: "receive-bitcoin-form"
+- assertVisible:
+    id: "amount-input-container"
+- assertVisible:
+    id: "amount-label"
+- assertVisible:
+    id: "amount-input-field"
+- assertVisible:
+    id: "max-amount-button"
+- assertVisible:
+    id: "usd-amount-display"
+- assertVisible:
+    id: "address-input-container"
+- assertVisible:
+    id: "address-label"
+- assertVisible:
+    id: "address-input-field"
+- assertVisible:
+    id: "copy-address-button"
+- assertVisible:
+    id: "network-fee-container"
+- assertVisible:
+    id: "network-fee-label"
+- assertVisible:
+    id: "network-fee-amount"
+- assertVisible:
+    id: "send-bitcoin-submit-button"
+
+# === STEP 8: Navigate Back to Wallet via Tab ===
+- tapOn:
+    text: "Wallet, tab, 1 of 3"
+
+# === STEP 9: Validate Back on Wallet Page ===
+- assertVisible:
+    id: "wallet-balance-container"
+- assertVisible:
+    id: "available-balance-label"
+- assertVisible:
+    id: "transaction-history-title"
+
+# === STEP 10: Test Receive Tab Navigation ===
+- tapOn:
+    text: "Receive, tab, 2 of 3"
+
+# === STEP 11: Validate Receive Bitcoin Page Again (via Tab) ===
+- assertVisible:
+    id: "receive-bitcoin-container"
+- assertVisible:
+    id: "receive-bitcoin-title"
+- assertVisible:
+    id: "available-balance-subtitle"
+- assertVisible:
+    id: "amount-input-field"
+- assertVisible:
+    id: "max-amount-button"
+- assertVisible:
+    id: "address-input-field"
+- assertVisible:
+    id: "copy-address-button"
+- assertVisible:
+    id: "network-fee-container"
+- assertVisible:
+    id: "send-bitcoin-submit-button"
+
+# === STEP 12: Test Send Tab Navigation ===
+- tapOn:
+    text: "Send, tab, 3 of 3"
+
+# === STEP 13: Validate Send Bitcoin Page Again (via Tab) ===
+- assertVisible:
+    id: "send-bitcoin-container"
+- assertVisible:
+    id: "send-bitcoin-title"
+- assertVisible:
+    id: "available-balance-subtitle"
+- assertVisible:
+    id: "amount-input-field"
+- assertVisible:
+    id: "max-amount-button"
+- assertVisible:
+    id: "address-input-field"
+- assertVisible:
+    id: "network-fee-container"
+- assertVisible:
+    id: "send-bitcoin-submit-button"
+
+# === STEP 14: Final Navigation Back to Wallet ===
+- tapOn:
+    text: "Wallet, tab, 1 of 3"
+
+# === STEP 15: Final Validation - Back on Wallet Page ===
+- assertVisible:
+    id: "wallet-balance-container"
+- assertVisible:
+    id: "available-balance-label"
+- assertVisible:
+    id: "transaction-history-title"
+
+# === STEP 16: Clean Termination ===
+- killApp

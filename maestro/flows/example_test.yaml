@@ -1,0 +1,8 @@
+# Example test for candidates
+# This test demonstrates basic app navigation and should pass
+appId: com.fold.foldqatakehomescaffold
+---
+- launchApp
+- assertVisible:
+    text: "Available Balance"
+- killApp

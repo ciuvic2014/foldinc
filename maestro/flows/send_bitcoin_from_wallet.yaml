@@ -1,0 +1,61 @@
+# Test Send Bitcoin flow from main wallet page
+# Tests the modal confirmation flow we implemented
+appId: com.fold.foldqatakehomescaffold
+---
+# === STEP 1: Launch and verify wallet page ===
+- launchApp
+- assertVisible:
+    text: "Available Balance"
+- assertVisible:
+    id: "wallet-send-button"
+
+# === STEP 2: Navigate to Send Bitcoin via wallet button ===
+- tapOn:
+    id: "wallet-send-button"
+- assertVisible:
+    id: "send-bitcoin-container"
+- assertVisible:
+    text: "Send Bitcoin"
+
+# === STEP 3: Fill out amount field ===
+- tapOn:
+    id: "amount-input-field"
+- inputText: "0.001"
+- assertVisible:
+    text: "≈ $30.00 USD"
+
+# === STEP 4: Fill out recipient address ===
+- tapOn:
+    id: "address-input-field"
+- inputText: "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa"
+
+# === STEP 5: Tap Send Bitcoin button ===
+- tapOn:
+    id: "send-bitcoin-submit-button"
+
+# === STEP 6: Verify confirmation modal appears ===
+- assertVisible:
+    text: "Confirm Transaction"
+- assertVisible:
+    text: "Send 0.001 BTC to 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa?"
+- assertVisible:
+    text: "Cancel"
+- assertVisible:
+    text: "Confirm"
+
+# === STEP 7: Confirm the transaction ===
+- tapOn:
+    text: "Confirm"
+
+# === STEP 8: Verify success modal appears ===
+- assertVisible:
+    text: "Success"
+- assertVisible:
+    text: "Transaction initiated! (Mock)"
+
+# === STEP 9: Dismiss success modal ===
+- tapOn:
+    text: "OK"
+
+# === STEP 10: Clean termination ===
+- killApp

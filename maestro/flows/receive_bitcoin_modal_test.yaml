@@ -1,0 +1,104 @@
+# Test Receive Bitcoin modal flow
+# Tests the confirmation modal flow we implemented
+appId: com.fold.foldqatakehomescaffold
+---
+# === STEP 1: Launch and navigate to Receive tab ===
+- launchApp
+- assertVisible:
+    text: "Available Balance"
+- tapOn:
+    text: "Receive, tab, 2 of 3"
+- assertVisible:
+    id: "receive-bitcoin-container"
+- assertVisible:
+    text: "Receive Bitcoin"
+
+# === STEP 2: Generate Bitcoin address first ===
+- tapOn:
+    id: "copy-address-button"
+- assertVisible:
+    text: "Address Generated"
+- tapOn:
+    text: "OK"
+- assertVisible:
+    text: "bc1qxy2kgdygjrsqtzq2n0yrf2d7rkphfxlvnxh8qf"
+
+# === STEP 3: Test Copy address functionality ===
+- tapOn:
+    id: "copy-address-button"
+- assertVisible:
+    text: "Address Copied"
+- tapOn:
+    text: "OK"
+
+# === STEP 4: Fill out amount for payment request ===
+- tapOn:
+    id: "amount-input-field"
+- inputText: "0.01"
+- assertVisible:
+    text: "≈ $300.00 USD"
+
+# === STEP 5: Test MAX button ===
+- tapOn:
+    id: "max-amount-button"
+- assertVisible:
+    text: "1.00000000"
+- assertVisible:
+    text: "≈ $30000.00 USD"
+
+# === STEP 6: Set reasonable amount ===
+- tapOn:
+    id: "amount-input-field"
+- eraseText
+- inputText: "0.025"
+- assertVisible:
+    text: "≈ $750.00 USD"
+
+# === STEP 7: Verify network fee info ===
+- assertVisible:
+    text: "Network Fee:"
+- assertVisible:
+    text: "No fees for receiving"
+
+# === STEP 8: Generate payment request ===
+- tapOn:
+    id: "send-bitcoin-submit-button"
+
+# === STEP 9: Verify confirmation modal appears ===
+- assertVisible:
+    text: "Confirm Payment Request"
+- assertVisible:
+    text: "Generate payment request for 0.025 BTC?"
+- assertVisible:
+    text: "Cancel"
+- assertVisible:
+    text: "Confirm"
+
+# === STEP 10: Test Cancel functionality ===
+- tapOn:
+    text: "Cancel"
+- assertVisible:
+    id: "receive-bitcoin-container"
+- assertVisible:
+    text: "Receive Bitcoin"
+
+# === STEP 11: Try again and confirm ===
+- tapOn:
+    id: "send-bitcoin-submit-button"
+- assertVisible:
+    text: "Confirm Payment Request"
+- tapOn:
+    text: "Confirm"
+
+# === STEP 12: Verify success modal appears ===
+- assertVisible:
+    text: "Success"
+- assertVisible:
+    text: "Payment request for 0.025 BTC generated!"
+
+# === STEP 13: Dismiss success modal ===
+- tapOn:
+    text: "OK"
+
+# === STEP 14: Clean termination ===
+- killApp

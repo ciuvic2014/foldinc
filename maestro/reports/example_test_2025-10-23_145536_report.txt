@@ -1,0 +1,17 @@
+Maestro Test Execution Report - EST Timezone
+============================================
+
+Test Name: example_test
+Status: ✅ PASSED
+Started: 2025-10-23 14:55:36 EST
+Duration: 13 seconds
+Device: iPhone 16 Pro Max - iOS 18.6 (B62FE82F-42E1-43C6-85BD-AF531D6F79FE)
+Video: maestro/reports/videos/example_test_2025-10-23_145536.mp4
+Log: maestro/reports/logs/example_test_2025-10-23_145536.log
+
+Test Output:
+Running on iPhone 16 Pro Max - iOS 18.6 - B62FE82F-42E1-43C6-85BD-AF531D6F79FE
+ > Flow example_test
+Launch app "com.fold.foldqatakehomescaffold"... COMPLETED
+Assert that "Available Balance" is visible... COMPLETED
+

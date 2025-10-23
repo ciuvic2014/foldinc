@@ -1,0 +1,47 @@
+Maestro Test Execution Report - EST Timezone
+============================================
+
+Test Name: send_bitcoin_from_tab
+Status: ✅ PASSED
+Started: 2025-10-23 16:09:04 EST
+Duration: 27 seconds
+Device: iPhone 16 Pro Max - iOS 18.6 (B62FE82F-42E1-43C6-85BD-AF531D6F79FE)
+Video: maestro/reports/videos/send_bitcoin_from_tab_2025-10-23_160904.mp4
+Log: maestro/reports/logs/send_bitcoin_from_tab_2025-10-23_160904.log
+
+Test Output:
+Running on iPhone 16 Pro Max - iOS 18.6 - B62FE82F-42E1-43C6-85BD-AF531D6F79FE
+ > Flow send_bitcoin_from_tab
+Launch app "com.fold.foldqatakehomescaffold"... COMPLETED
+Assert that "Available Balance" is visible... COMPLETED
+Tap on "Send, tab, 3 of 3"... COMPLETED
+Assert that id: send-bitcoin-container is visible... COMPLETED
+Assert that "Send Bitcoin" is visible... COMPLETED
+Tap on id: max-amount-button... COMPLETED
+Assert that "0.17500000" is visible... COMPLETED
+Assert that "≈ $5250.00 USD" is visible... COMPLETED
+Tap on id: amount-input-field... COMPLETED
+Erase text... COMPLETED
+Input text 0.005... COMPLETED
+Assert that "≈ $150.00 USD" is visible... COMPLETED
+Tap on id: address-input-field... COMPLETED
+Input text bc1qw508d6qejxtdg4y5r3zarvary... COMPLETED
+Assert that "Network Fee:" is visible... COMPLETED
+Assert that "0.00001 BTC" is visible... COMPLETED
+Tap on id: send-bitcoin-submit-button... COMPLETED
+Wait for animation to end... COMPLETED
+Assert that "Confirm Transaction" is visible... COMPLETED
+Assert that "Send 0.005 BTC to bc1qw508d6qejxtdg4y5r3zarvary?" is visible... COMPLETED
+Assert that "Cancel" is visible... COMPLETED
+Assert that "Confirm" is visible... COMPLETED
+Tap on "Cancel"... COMPLETED
+Assert that id: send-bitcoin-container is visible... COMPLETED
+Assert that "Send Bitcoin" is visible... COMPLETED
+Tap on id: send-bitcoin-submit-button... COMPLETED
+Assert that "Confirm Transaction" is visible... COMPLETED
+Tap on "Confirm"... COMPLETED
+Assert that "Success" is visible... COMPLETED
+Assert that "Transaction initiated! (Mock)" is visible... COMPLETED
+Tap on "OK"... COMPLETED
+Kill com.fold.foldqatakehomescaffold... COMPLETED
+
