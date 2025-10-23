@@ -40,6 +40,14 @@ npx expo start --dev-client
 - **Strategy Essay**: `prompts/strategy.md`
 - **Test Reports**: `maestro/reports/`
 
+## App Demo
+
+![Demo 1](screenshots/demo1.gif)
+*Bitcoin wallet app demonstration*
+
+![Demo 2](screenshots/demo2.gif)
+*Receive Bitcoin modal test flow*
+
 ---
 
 *Assessment completed by Denis Gorbaciov - No AI assistance used for the strategy content*
